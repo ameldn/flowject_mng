@@ -20,6 +20,8 @@ class ProjectResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+     protected static ?string $navigationGroup = 'Manajemen';
+
     public static function form(Form $form): Form
     {
         return $form
@@ -70,13 +72,13 @@ class ProjectResource extends Resource
                         if (!$record->end_date) {
                             return null;
                         }
-                        
+
                         return $record->remaining_days . ' days';
                     })
                     ->badge()
-                    ->color(fn (Project $record): string => 
+                    ->color(fn (Project $record): string =>
                         !$record->end_date ? 'gray' :
-                        ($record->remaining_days <= 0 ? 'danger' : 
+                        ($record->remaining_days <= 0 ? 'danger' :
                         ($record->remaining_days <= 7 ? 'warning' : 'success'))
                     ),
                 Tables\Columns\TextColumn::make('members_count')
@@ -112,7 +114,8 @@ class ProjectResource extends Resource
         return [
             RelationManagers\TicketStatusesRelationManager::class,
             RelationManagers\MembersRelationManager::class,
-            RelationManagers\EpicsRelationManager::class,
+            //coment fitur epict di edit project
+            // RelationManagers\EpicsRelationManager::class,
             RelationManagers\TicketsRelationManager::class,
         ];
     }
@@ -143,4 +146,5 @@ class ProjectResource extends Resource
 
         return $query;
     }
+
 }

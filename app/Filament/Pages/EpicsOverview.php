@@ -11,13 +11,19 @@ use Livewire\Attributes\On;
 
 class EpicsOverview extends Page
 {
-    protected static ?string $navigationIcon = 'heroicon-o-flag';
+    protected static ?string $navigationIcon = 'heroicon-o-bookmark';
 
     protected static string $view = 'filament.pages.epics-overview';
 
-    protected static ?string $navigationGroup = 'Project Management';
+    //untuk menghilangkan menu di dashboard
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false;
+    }
 
-    protected static ?string $navigationLabel = 'Epics';
+    protected static ?string $navigationGroup = 'Manajemen';
+
+    protected static ?string $navigationLabel = 'Overview';
 
     protected static ?int $navigationSort = 3;
 
@@ -86,7 +92,7 @@ class EpicsOverview extends Page
     public function updatedSelectedProjectId($value): void
     {
         $this->selectedProjectId = $value ? (int) $value : null;
-        
+
         if ($this->selectedProjectId) {
             // Redirect to URL with project_id
             $url = static::getUrl(['project_id' => $this->selectedProjectId]);
@@ -95,7 +101,7 @@ class EpicsOverview extends Page
             // Redirect to URL without project_id
             $this->redirect(static::getUrl());
         }
-        
+
         $this->loadEpics();
         $this->expandedEpics = $this->epics->pluck('id')->toArray();
     }
@@ -119,7 +125,7 @@ class EpicsOverview extends Page
     {
         $tickets = $epic->tickets;
         $totalTickets = $tickets->count();
-        
+
         if ($totalTickets === 0) {
             return [
                 'total' => 0,
@@ -159,7 +165,7 @@ class EpicsOverview extends Page
         }
 
         $names = $ticket->assignees->pluck('name')->toArray();
-        
+
         if (count($names) <= 2) {
             return implode(', ', $names);
         }

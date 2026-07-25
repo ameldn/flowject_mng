@@ -17,13 +17,13 @@ class TicketPriorityResource extends Resource
 {
     protected static ?string $model = TicketPriority::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-flag';
+    protected static ?string $navigationIcon = 'heroicon-o-chart-bar-square';
 
-    protected static ?string $navigationLabel = 'Ticket Priorities';
+    protected static ?string $navigationLabel = 'Card Priorities';
 
-    protected static ?string $pluralLabel = 'Ticket Priorities';
+    protected static ?string $pluralLabel = 'Card Priorities';
 
-    protected static ?string $navigationGroup = 'Settings';
+    protected static ?string $navigationGroup = 'Manajemen';
 
     public static function form(Form $form): Form
     {
@@ -50,7 +50,7 @@ class TicketPriorityResource extends Resource
                     ->sortable(),
                 Tables\Columns\TextColumn::make('tickets_count')
                     ->counts('tickets')
-                    ->label('Tickets Count')
+                    ->label('Cards Count')
                     ->sortable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()

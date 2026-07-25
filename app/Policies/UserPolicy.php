@@ -12,10 +12,10 @@ class UserPolicy
     /**
      * Determine whether the user can view any models.
      */
-    public function viewAny(User $user): bool
-    {
-        return $user->can('view_any_user');
-    }
+    // public function viewAny(User $user): bool
+    // {
+    //     return $user->can('view_any_user');
+    // }
 
     /**
      * Determine whether the user can view the model.
@@ -52,56 +52,56 @@ class UserPolicy
     /**
      * Determine whether the user can bulk delete.
      */
-    public function deleteAny(User $user): bool
-    {
-        return $user->can('delete_any_user');
-    }
+    // public function deleteAny(User $user): bool
+    // {
+    //     return $user->can('delete_any_user');
+    // }
 
     /**
      * Determine whether the user can permanently delete.
      */
-    public function forceDelete(User $user): bool
-    {
-        return $user->can('force_delete_user');
-    }
+    // public function forceDelete(User $user): bool
+    // {
+    //     return $user->can('force_delete_user');
+    // }
 
     /**
      * Determine whether the user can permanently bulk delete.
      */
-    public function forceDeleteAny(User $user): bool
-    {
-        return $user->can('force_delete_any_user');
-    }
+    // public function forceDeleteAny(User $user): bool
+    // {
+    //     return $user->can('force_delete_any_user');
+    // }
 
     /**
      * Determine whether the user can restore.
      */
-    public function restore(User $user): bool
-    {
-        return $user->can('restore_user');
-    }
+    // public function restore(User $user): bool
+    // {
+    //     return $user->can('restore_user');
+    // }
 
     /**
      * Determine whether the user can bulk restore.
      */
-    public function restoreAny(User $user): bool
-    {
-        return $user->can('restore_any_user');
-    }
+    // public function restoreAny(User $user): bool
+    // {
+    //     return $user->can('restore_any_user');
+    // }
 
     /**
      * Determine whether the user can bulk restore.
      */
-    public function replicate(User $user): bool
-    {
-        return $user->can('replicate_user');
-    }
+    // public function replicate(User $user): bool
+    // {
+    //     return $user->can('replicate_user');
+    // }
 
     /**
      * Determine whether the user can reorder.
      */
-    public function reorder(User $user): bool
-    {
-        return $user->can('reorder_user');
-    }
+    // public function reorder(User $user): bool
+    // {
+    //     return $user->can('reorder_user');
+    // }
 }

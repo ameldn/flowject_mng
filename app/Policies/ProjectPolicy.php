@@ -10,6 +10,7 @@ class ProjectPolicy
 {
     use HandlesAuthorization;
 
+
     /**
      * Determine whether the user can view any models.
      */
@@ -55,7 +56,8 @@ class ProjectPolicy
      */
     public function deleteAny(User $user): bool
     {
-        return $user->can('delete_any_project');
+        // return $user->can('delete_any_project');
+        return false;
     }
 
     /**
@@ -63,46 +65,49 @@ class ProjectPolicy
      */
     public function forceDelete(User $user, Project $project): bool
     {
-        return $user->can('force_delete_project');
+        // return $user->can('force_delete_project');
+         return false;
     }
 
     /**
      * Determine whether the user can permanently bulk delete.
      */
-    public function forceDeleteAny(User $user): bool
-    {
-        return $user->can('force_delete_any_project');
-    }
+    // public function forceDeleteAny(User $user): bool
+    // {
+    //     return $user->can('force_delete_any_project');
+    // }
 
     /**
      * Determine whether the user can restore.
      */
-    public function restore(User $user, Project $project): bool
-    {
-        return $user->can('restore_project');
-    }
+    // public function restore(User $user, Project $project): bool
+    // {
+    //     return $user->can('restore_project');
+    // }
 
     /**
      * Determine whether the user can bulk restore.
      */
-    public function restoreAny(User $user): bool
-    {
-        return $user->can('restore_any_project');
-    }
+    // public function restoreAny(User $user): bool
+    // {
+    //     return $user->can('restore_any_project');
+    // }
 
     /**
      * Determine whether the user can replicate.
      */
-    public function replicate(User $user, Project $project): bool
-    {
-        return $user->can('replicate_project');
-    }
+    // public function replicate(User $user, Project $project): bool
+    // {
+    //     return $user->can('replicate_project');
+    // }
 
     /**
      * Determine whether the user can reorder.
      */
-    public function reorder(User $user): bool
-    {
-        return $user->can('reorder_project');
-    }
+    // public function reorder(User $user): bool
+    // {
+    //     return $user->can('reorder_project');
+    // }
+
+
 }

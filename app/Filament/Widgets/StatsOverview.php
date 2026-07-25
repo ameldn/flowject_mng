@@ -40,7 +40,7 @@ class StatsOverview extends BaseWidget
             ->join('ticket_users', 'tickets.id', '=', 'ticket_users.ticket_id')
             ->where('ticket_users.user_id', auth()->id())
             ->count();
-        
+
         $myCreatedTickets = Ticket::where('created_by', auth()->id())->count();
         $overdueTickets = Ticket::where('tickets.due_date', '<', Carbon::now())
             ->whereHas('status', function ($query) {
@@ -50,53 +50,73 @@ class StatsOverview extends BaseWidget
 
         return [
             Stat::make('Total Projects', $totalProjects)
-                ->description('Active projects in the system')
-                ->descriptionIcon('heroicon-m-rectangle-stack')
-                ->color('primary'),
+                // ->description('Active projects in the system')
+                // ->descriptionIcon('heroicon-m-rectangle-stack')
+                ->icon('heroicon-o-rectangle-stack')
+                ->color('primary')
+                ->extraAttributes([
+                    'class' => 'flex flex-col items-center justify-center text-center',
+                ]),
 
             Stat::make('Total Tickets', $totalTickets)
-                ->description('Tickets across all projects')
-                ->descriptionIcon('heroicon-m-ticket')
-                ->color('success'),
+                // ->description('Tickets across all projects')
+                // ->descriptionIcon('heroicon-m-ticket')
+                ->icon('heroicon-m-ticket')
+                ->color('success')
+                ->extraAttributes([
+                    'class' => 'flex flex-col items-center justify-center text-center',
+                ]),
 
-            Stat::make('My Assigned Tickets', $myTickets)
-                ->description('Tickets assigned to you')
-                ->descriptionIcon('heroicon-m-user-circle')
-                ->color('info'),
+            // Stat::make('My Assigned Tickets', $myTickets)
+            //     ->description('Tickets assigned to you')
+            //     ->descriptionIcon('heroicon-m-user-circle')
+            //     ->color('info'),
 
-            Stat::make('New Tickets This Week', $newTicketsLastWeek)
-                ->description('Created in the last 7 days')
-                ->descriptionIcon('heroicon-m-plus-circle')
-                ->color('info'),
+            // Stat::make('New Tickets This Week', $newTicketsLastWeek)
+            //     ->description('Created in the last 7 days')
+            //     ->descriptionIcon('heroicon-m-plus-circle')
+            //     ->color('info'),
 
-            Stat::make('Unassigned Tickets', $unassignedTickets)
-                ->description('Tickets without any assignee')
-                ->descriptionIcon('heroicon-m-user-minus')
-                ->color($unassignedTickets > 0 ? 'danger' : 'success'),
+            // Stat::make('Unassigned Tickets', $unassignedTickets)
+            //     ->description('Tickets without any assignee')
+            //     ->descriptionIcon('heroicon-m-user-minus')
+            //     ->color($unassignedTickets > 0 ? 'danger' : 'success'),
 
             Stat::make('My Created Tickets', $myCreatedTickets)
-                ->description('Tickets you created')
-                ->descriptionIcon('heroicon-m-pencil-square')
-                ->color('warning'),
+                // ->description('Tickets you created')
+                // ->descriptionIcon('heroicon-m-pencil-square')
+                ->icon('heroicon-m-pencil-square')
+                ->color('warning')
+                ->extraAttributes([
+                    'class' => 'flex flex-col items-center justify-center text-center',
+                ]),
 
             Stat::make('Overdue Tickets', $overdueTickets)
-                ->description('Past due date')
-                ->descriptionIcon('heroicon-m-exclamation-triangle')
-                ->color($overdueTickets > 0 ? 'danger' : 'success'),
+                // ->description('Past due date')
+                // ->descriptionIcon('heroicon-m-exclamation-triangle')
+                ->icon('heroicon-m-exclamation-triangle')
+                ->color($overdueTickets > 0 ? 'danger' : 'success')
+                ->extraAttributes([
+                    'class' => 'flex flex-col items-center justify-center text-center',
+                ]),
 
-            Stat::make('Team Members', $usersCount)
-                ->description('Registered users')
-                ->descriptionIcon('heroicon-m-users')
-                ->color('gray'),
+            Stat::make('Members', $usersCount)
+                // ->description('Registered users')
+                // ->descriptionIcon('heroicon-m-users')
+                ->icon('heroicon-m-users')
+                ->color('gray')
+                ->extraAttributes([
+                    'class' => 'flex flex-col items-center justify-center text-center',
+                ]),
         ];
     }
 
     protected function getUserStats(): array
     {
         $user = auth()->user();
-        
+
         $myProjects = $user->projects()->count();
-        
+
         $myProjectIds = $user->projects()->pluck('projects.id')->toArray();
 
         $projectTickets = Ticket::whereIn('project_id', $myProjectIds)->count();
@@ -120,6 +140,7 @@ class StatsOverview extends BaseWidget
             ->whereNotIn('ticket_statuses.name', ['Completed', 'Done', 'Closed'])
             ->count();
 
+
         $myCompletedThisWeek = DB::table('tickets')
             ->join('ticket_users', 'tickets.id', '=', 'ticket_users.ticket_id')
             ->join('ticket_statuses', 'tickets.ticket_status_id', '=', 'ticket_statuses.id')
@@ -134,44 +155,62 @@ class StatsOverview extends BaseWidget
 
         return [
             Stat::make('My Projects', $myProjects)
-                ->description('Projects you are member of')
-                ->descriptionIcon('heroicon-m-rectangle-stack')
-                ->color('primary'),
+                // ->description('Projects you are member of')
+                // ->descriptionIcon('heroicon-m-rectangle-stack')
+                ->color('primary')
+                ->extraAttributes([
+                    'class' => 'flex flex-col items-center justify-center text-center',
+                ]),
 
             Stat::make('My Assigned Tickets', $myAssignedTickets)
-                ->description('Tickets assigned to you')
-                ->descriptionIcon('heroicon-m-user-circle')
-                ->color($myAssignedTickets > 10 ? 'danger' : ($myAssignedTickets > 5 ? 'warning' : 'success')),
+                // ->description('Tickets assigned to you')
+                // ->descriptionIcon('heroicon-m-user-circle')
+                ->color($myAssignedTickets > 10 ? 'danger' : ($myAssignedTickets > 5 ? 'warning' : 'success'))
+                ->extraAttributes([
+                    'class' => 'flex flex-col items-center justify-center text-center',
+                ]),
 
             Stat::make('My Created Tickets', $myCreatedTickets)
-                ->description('Tickets you created')
-                ->descriptionIcon('heroicon-m-pencil-square')
-                ->color('info'),
+                // ->description('Tickets you created')
+                // ->descriptionIcon('heroicon-m-pencil-square')
+                ->color('info')
+                ->extraAttributes([
+                    'class' => 'flex flex-col items-center justify-center text-center',
+                ]),
 
             Stat::make('Project Tickets', $projectTickets)
-                ->description('Total tickets in your projects')
-                ->descriptionIcon('heroicon-m-ticket')
-                ->color('success'),
+                // ->description('Total tickets in your projects')
+                // ->descriptionIcon('heroicon-m-ticket')
+                ->color('success')
+                ->extraAttributes([
+                    'class' => 'flex flex-col items-center justify-center text-center',
+                ]),
 
-            Stat::make('Completed This Week', $myCompletedThisWeek)
-                ->description('Your completed tickets')
-                ->descriptionIcon('heroicon-m-check-circle')
-                ->color($myCompletedThisWeek > 0 ? 'success' : 'gray'),
+            // Stat::make('Completed This Week', $myCompletedThisWeek)
+            //     ->description('Your completed tickets')
+            //     ->descriptionIcon('heroicon-m-check-circle')
+            //     ->color($myCompletedThisWeek > 0 ? 'success' : 'gray'),
 
-            Stat::make('New Tasks This Week', $newTicketsThisWeek)
-                ->description('Created in your projects')
-                ->descriptionIcon('heroicon-m-plus-circle')
-                ->color('info'),
+            // Stat::make('New Tasks This Week', $newTicketsThisWeek)
+            //     ->description('Created in your projects')
+            //     ->descriptionIcon('heroicon-m-plus-circle')
+            //     ->color('info'),
 
             Stat::make('My Overdue Tasks', $myOverdueTickets)
-                ->description('Your past due tickets')
-                ->descriptionIcon('heroicon-m-exclamation-triangle')
-                ->color($myOverdueTickets > 0 ? 'danger' : 'success'),
+                // ->description('Your past due tickets')
+                // ->descriptionIcon('heroicon-m-exclamation-triangle')
+                ->color($myOverdueTickets > 0 ? 'danger' : 'success')
+                ->extraAttributes([
+                    'class' => 'flex flex-col items-center justify-center text-center',
+                ]),
 
             Stat::make('Team Members', $teamMembers)
-                ->description('People in your projects')
-                ->descriptionIcon('heroicon-m-users')
-                ->color('gray'),
+                // ->description('People in your projects')
+                // ->descriptionIcon('heroicon-m-users')
+                ->color('gray')
+                ->extraAttributes([
+                    'class' => 'flex flex-col items-center justify-center text-center',
+                ]),
         ];
     }
 }

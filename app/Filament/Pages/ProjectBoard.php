@@ -25,7 +25,7 @@ class ProjectBoard extends Page
 
     protected static ?string $navigationLabel = 'Project Board';
 
-    protected static ?string $navigationGroup = 'Project Management';
+    protected static ?string $navigationGroup = 'Manajemen';
 
     protected static ?int $navigationSort = 2;
 
@@ -107,19 +107,14 @@ class ProjectBoard extends Page
     }
 
     #[On('ticket-moved')]
-    public function moveTicket($ticketId, $newStatusId): void
-    {
+    public function moveTicket($ticketId, $newStatusId): void {
         $ticket = Ticket::find($ticketId);
-
         if ($ticket && $ticket->project_id === $this->selectedProject?->id) {
             $ticket->update([
                 'ticket_status_id' => $newStatusId,
             ]);
-
             $this->loadTicketStatuses();
-
             $this->dispatch('ticket-updated');
-
             Notification::make()
                 ->title('Ticket Updated')
                 ->success()
@@ -147,7 +142,7 @@ class ProjectBoard extends Page
             return;
         }
 
-        
+
         $url = TicketResource::getUrl('view', ['record' => $ticketId]);
         $this->js("window.open('{$url}', '_blank')");
     }
@@ -191,9 +186,9 @@ class ProjectBoard extends Page
                 ->icon('heroicon-m-arrow-path')
                 ->action('refreshBoard')
                 ->color('warning'),
-            
-            ExportTicketsAction::make()
-                ->visible(fn () => $this->selectedProject !== null),
+
+            // ExportTicketsAction::make()
+            //     ->visible(fn () => $this->selectedProject !== null),
         ];
     }
 
@@ -243,7 +238,7 @@ class ProjectBoard extends Page
         }
 
         $tickets = collect();
-        
+
         if ($this->selectedProject) {
             $tickets = $this->selectedProject->tickets()
                 ->with(['assignees', 'status', 'project', 'epic'])
@@ -253,7 +248,7 @@ class ProjectBoard extends Page
             $ticketIds = $this->ticketStatuses->flatMap(function ($status) {
                 return $status->tickets->pluck('id');
             });
-            
+
             $tickets = Ticket::whereIn('id', $ticketIds)
                 ->with(['assignees', 'status', 'project', 'epic'])
                 ->orderBy('created_at', 'asc')
@@ -290,13 +285,13 @@ class ProjectBoard extends Page
                         document.body.removeChild(a);
                     });
             ");
-            
+
             Notification::make()
                 ->title('Export Successful')
                 ->body('Your Excel file is being downloaded.')
                 ->success()
                 ->send();
-            
+
         } catch (\Exception $e) {
             Notification::make()
                 ->title('Export Failed')

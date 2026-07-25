@@ -67,7 +67,7 @@ return [
     */
 
     'resource_permission_prefixes_labels' => [
-        'view' => 'View',
+        // 'view' => 'View',
         'view_any' => 'View Any',
         'create' => 'Create',
         'update' => 'Update',

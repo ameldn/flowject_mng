@@ -13,6 +13,7 @@ class EpicsRelationManager extends RelationManager
 {
     protected static string $relationship = 'epics';
 
+
     public static function getBadge(Model $ownerRecord, string $pageClass): ?string
     {
         return $ownerRecord->epics_count ?? $ownerRecord->epics()->count();

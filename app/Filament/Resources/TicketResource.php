@@ -22,9 +22,9 @@ class TicketResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-ticket';
 
-    protected static ?string $navigationLabel = 'Tickets';
+    protected static ?string $navigationLabel = 'Cards';
 
-    protected static ?string $navigationGroup = 'Project Management';
+    protected static ?string $navigationGroup = 'Manajemen';
 
     public static function getEloquentQuery(): Builder
     {
@@ -100,11 +100,11 @@ class TicketResource extends Resource
                     ->label('Epic')
                     ->options(function (callable $get) {
                         $projectId = $get('project_id');
-                        
+
                         if (!$projectId) {
                             return [];
                         }
-                        
+
                         return Epic::where('project_id', $projectId)
                             ->pluck('name', 'id')
                             ->toArray();
@@ -222,13 +222,13 @@ class TicketResource extends Resource
                     ->label('Due Date')
                     ->date()
                     ->sortable(),
-                    
-                Tables\Columns\TextColumn::make('epic.name')
-                    ->label('Epic')
-                    ->sortable()
-                    ->searchable()
-                    ->default('—')
-                    ->placeholder('No Epic'),
+
+                // Tables\Columns\TextColumn::make('epic.name')
+                //     ->label('Epic')
+                //     ->sortable()
+                //     ->searchable()
+                //     ->default('—')
+                //     ->placeholder('No Epic'),
 
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
@@ -242,37 +242,37 @@ class TicketResource extends Resource
                         if (auth()->user()->hasRole(['super_admin'])) {
                             return Project::pluck('name', 'id')->toArray();
                         }
-            
+
                         return auth()->user()->projects()->pluck('name', 'projects.id')->toArray();
                     })
                     ->searchable()
                     ->preload(),
-            
+
                 Tables\Filters\SelectFilter::make('ticket_status_id')
                     ->label('Status')
                     ->options(function () {
                         $projectId = request()->input('tableFilters.project_id');
-                        
+
                         if (!$projectId) {
                             return [];
                         }
-                        
+
                         return TicketStatus::where('project_id', $projectId)
                             ->pluck('name', 'id')
                             ->toArray();
                     })
                     ->searchable()
                     ->preload(),
-                    
+
                 Tables\Filters\SelectFilter::make('epic_id')
                     ->label('Epic')
                     ->options(function () {
                         $projectId = request()->input('tableFilters.project_id');
-                        
+
                         if (!$projectId) {
                             return [];
                         }
-                        
+
                         return Epic::where('project_id', $projectId)
                             ->pluck('name', 'id')
                             ->toArray();
@@ -300,7 +300,7 @@ class TicketResource extends Resource
                     ->relationship('creator', 'name')
                     ->searchable()
                     ->preload(),
-            
+
                 Tables\Filters\Filter::make('due_date')
                     ->form([
                         Forms\Components\DatePicker::make('due_from'),
@@ -398,7 +398,7 @@ class TicketResource extends Resource
                                 ->searchable()
                                 ->preload()
                                 ->required(),
-                            
+
                             Forms\Components\Radio::make('assignment_mode')
                                 ->label('Assignment Mode')
                                 ->options([

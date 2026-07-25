@@ -6,9 +6,10 @@
                 <x-filament::section.heading>
                     Project Timeline
                 </x-filament::section.heading>
-                
+
                 <!-- Filter Buttons -->
                 <div class="flex gap-2">
+                    {{--
                     <x-filament::button
                         wire:click="setFilter('active')"
                         :color="$filter === 'active' ? 'primary' : 'gray'"
@@ -24,13 +25,14 @@
                             {{ $counts['active'] }}
                         </x-filament::badge>
                     </x-filament::button>
-                    
-                    <x-filament::button
+                    --}}
+
+                    {{-- <x-filament::button
                         wire:click="setFilter('all')"
                         :color="$filter === 'all' ? 'primary' : 'gray'"
                         :outlined="$filter !== 'all'"
                         size="sm"
-                    >
+                    > --}}
                         All Projects
                         <x-filament::badge
                             :color="$filter === 'all' ? 'primary' : 'gray'"
@@ -39,28 +41,30 @@
                         >
                             {{ $counts['all'] }}
                         </x-filament::badge>
-                    </x-filament::button>
+                    {{-- </x-filament::button> --}}
                 </div>
             </div>
-            
+
             <!-- Project List -->
             @if(count($projects) === 0)
                 <div class="flex flex-col items-center justify-center py-12">
                     <div class="flex h-12 w-12 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800">
                         <x-heroicon-o-calendar-days class="h-6 w-6 text-gray-400" />
                     </div>
-                    
+
                     <h3 class="mt-4 text-sm font-medium text-gray-900 dark:text-white">
                         @if($filter === 'active')
-                            No active projects
+                            {{-- No active projects --}}
+                            No projects found
                         @else
                             No projects found
                         @endif
                     </h3>
-                    
+
                     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 text-center max-w-sm">
                         @if($filter === 'active')
-                            All your projects have been completed or you don't have access to any active projects.
+                            {{-- All your projects have been completed or you don't have access to any active projects. --}}
+                            Create a new project or check your project permissions.
                         @else
                             Create a new project or check your project permissions.
                         @endif
@@ -77,7 +81,7 @@
                                         <h3 class="text-base font-semibold text-gray-900 dark:text-white truncate">
                                             {{ $project['name'] }}
                                         </h3>
-                                        
+
                                         @php
                                             $badgeColor = match($project['status']) {
                                                 'Completed' => 'success',
@@ -88,13 +92,13 @@
                                                 default => 'gray'
                                             };
                                         @endphp
-                                        
+
                                         <x-filament::badge :color="$badgeColor" size="sm">
                                             {{ $project['status'] }}
                                         </x-filament::badge>
                                     </div>
                                 </div>
-                                
+
                                 <div class="text-right">
                                     <div class="text-sm font-medium text-gray-900 dark:text-white">
                                         {{ $project['start_date'] }} - {{ $project['end_date'] }}
@@ -104,7 +108,7 @@
                                     </div>
                                 </div>
                             </div>
-                            
+
                             <!-- Progress Section -->
                             <div class="space-y-3">
                                 <!-- Progress Bar -->
@@ -117,10 +121,8 @@
                                             </div>
                                         @endif
                                     </div>
-                                    
-                                   
                                 </div>
-                                
+
                                 <!-- Progress Info -->
                                 <div class="flex items-center justify-between text-sm">
                                     <div class="flex items-center gap-4">
@@ -131,7 +133,7 @@
                                             </div>
                                         @endif
                                     </div>
-                                    
+
                                     <div class="text-right">
                                         @if($project['remaining_days'] > 0)
                                             <div class="font-medium text-gray-900 dark:text-white">
@@ -143,7 +145,7 @@
                                             </div>
                                         @else
                                             <div class="font-medium text-amber-600 dark:text-amber-400">
-                                                
+
                                             </div>
                                         @endif
                                     </div>
